@@ -247,11 +247,7 @@ const PHOTOS = {
     "title": "Added by hand"
   },
   "hidden-valley-mo": {
-    "by": "Paul Sableman",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "page": "https://commons.wikimedia.org/w/index.php?curid=31198774",
-    "title": "Hidden Valley Ski MO 5.jpg"
+    "title": "Added by hand"
   },
   "big-boulder": {
     "title": "Added by hand"

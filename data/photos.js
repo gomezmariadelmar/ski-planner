@@ -244,11 +244,7 @@ const PHOTOS = {
     "title": "Verbier Ski Resort, Les 4 Vallees, Switzerland"
   },
   "boston-mills": {
-    "by": "Tim Evanson",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "page": "https://www.flickr.com/photos/23165290@N00/26420048822",
-    "title": "Boston Mills ski area - Cuyahoga Valley National Park"
+    "title": "Added by hand"
   },
   "hidden-valley-mo": {
     "by": "Paul Sableman",

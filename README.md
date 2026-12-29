@@ -16,10 +16,11 @@ For every resort you get:
    - Estimated **SUV round-trip cost for 5 passengers** (fuel + tolls, total and per person)
    - Estimated **flight cost per person** and nearest airport
    - A recommended mode (drive vs fly) with a note
-2. **Season dates** — typical opening and closing
-3. **Pistes** — run counts and estimated length **by color** (green / blue / black / double-black), plus base, summit, vertical drop, and skiable acres, with an altitude visual
-4. **Google Maps reviews** — approximate rating and a synthesis of recent (last ~12 months) review themes
-5. **Accommodation** — nearest base town with a **Hotel vs Airbnb** price comparison and a recommendation for a group of 5
+2. **Opening hours**: daily hours and night skiing
+3. **Season dates** — typical opening and closing
+4. **Pistes** — run counts and estimated length **by color** (green / blue / black / double-black), plus base, summit, vertical drop, and skiable acres, with an altitude visual
+5. **Google Maps reviews** — approximate rating and a synthesis of recent (last ~12 months) review themes
+6. **Accommodation** — nearest base town with a **Hotel vs Airbnb** price comparison and a recommendation for a group of 5
 
 Use the search box, region filters, and sort menu (by cost, rating, vertical, distance, etc.) to compare resorts.
 
@@ -28,6 +29,8 @@ Use the search box, region filters, and sort menu (by cost, rating, vertical, di
 - `index.html` — page structure
 - `style.css` — styling
 - `app.js` — all interactivity
+- `data/hours.js`: opening hours (edit this when resorts post new schedules)
+- `photos/` and `data/photos.js`: one freely licensed photo per resort, with author and license. To add one, save `photos/<resort-id>.jpg` and add its entry.
 - `data/resorts.js` — the 42-resort dataset (edit this to update any numbers)
 
 ## Data caveats

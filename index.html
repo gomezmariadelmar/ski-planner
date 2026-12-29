@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Epic Local Pass — Ski Trip Planner</title>
+  <title>Epic Local Pass ski trip planner</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,23 +12,22 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-mark">❄</span>
         <div>
           <h1>Epic Local Pass Planner</h1>
-          <p class="subtitle">2026 / 27 season · 42 resorts · plan every trip</p>
+          <p class="subtitle">42 resorts, 2026/27 season</p>
         </div>
       </div>
       <div class="origin-toggle" role="tablist" aria-label="Travel origin">
-        <span class="origin-label">Traveling from:</span>
-        <button class="origin-btn active" data-origin="chicago" role="tab" aria-selected="true">🌆 Chicago</button>
-        <button class="origin-btn" data-origin="milwaukee" role="tab" aria-selected="false">🍺 Milwaukee</button>
+        <span class="origin-label">Traveling from</span>
+        <button class="origin-btn active" data-origin="chicago" role="tab" aria-selected="true">Chicago</button>
+        <button class="origin-btn" data-origin="milwaukee" role="tab" aria-selected="false">Milwaukee</button>
       </div>
     </div>
   </header>
 
   <main>
     <section class="controls">
-      <input type="search" id="search" placeholder="🔎 Search resorts, states, towns…" autocomplete="off">
+      <input type="search" id="search" placeholder="Search resorts, states, towns…" autocomplete="off">
       <div class="filter-row" id="regionFilters"></div>
       <div class="sort-row">
         <label for="sort">Sort by</label>
@@ -56,12 +55,9 @@
     </div>
   </div>
 
-  <footer class="site-footer">
-    <p>Static planning snapshot — costs, dates, fares and ratings are estimates for the 2026/27 season and should be verified live before booking.
-    Distances/costs assume a 5-passenger SUV (~19&nbsp;mpg, ~$3.80/gal). Airbnb prices are estimates (no public API).</p>
-  </footer>
-
   <script src="data/resorts.js"></script>
+  <script src="data/hours.js"></script>
+  <script src="data/photos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

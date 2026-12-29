@@ -1,0 +1,50 @@
+/*
+ * Opening hours by resort, winter 2026/27, best known as of Dec 29, 2026.
+ * rows: [days, hours] pairs in local time. night and note are optional.
+ */
+const HOURS = {
+  "vail": {"rows":[["Daily","8:30 AM – 3:30 PM"]]},
+  "beaver-creek": {"rows":[["Daily","8:30 AM – 4:00 PM"]]},
+  "whistler-blackcomb": {"rows":[["Daily","9:00 AM – 3:30 PM"]],"note":"Last gondola up is 3:00 PM. Opening moves to 8:30 AM in mid-February."},
+  "park-city": {"rows":[["Daily","9:00 AM – 4:00 PM"]]},
+  "breckenridge": {"rows":[["Daily","8:30 AM – 4:00 PM"]]},
+  "keystone": {"rows":[["Daily","8:00 AM – 4:30 PM"]],"night":"Dec 19 – Jan 2, then Fridays, Saturdays and holiday weekends through Mar 27"},
+  "crested-butte": {"rows":[["Daily","9:00 AM – 4:00 PM"]]},
+  "heavenly": {"rows":[["Daily","9:00 AM – 4:00 PM"]]},
+  "northstar": {"rows":[["Daily","9:00 AM – 4:00 PM"]]},
+  "kirkwood": {"rows":[["Daily","9:00 AM – 4:00 PM"]]},
+  "stevens-pass": {"rows":[["Daily","9:00 AM – 4:00 PM"]],"night":"Wed–Sun until 10:00 PM"},
+  "stowe": {"rows":[["Daily","8:00 AM – 4:00 PM"]]},
+  "mount-snow": {"rows":[["Mon–Fri","8:30 AM – 4:30 PM"],["Sat, Sun, holidays","7:30 AM – 4:30 PM"]]},
+  "okemo": {"rows":[["Mon–Fri","9:00 AM – 4:00 PM"],["Sat, Sun, holidays","8:00 AM – 4:00 PM"]]},
+  "mount-sunapee": {"rows":[["Until Jan 3","8:00 AM – 4:00 PM"],["After Jan 3","9:00 AM – 4:00 PM"]]},
+  "attitash-mountain-resort": {"rows":[["Mon–Fri","9:00 AM – 3:30 PM"],["Sat, Sun","8:30 AM – 3:30 PM"]]},
+  "wildcat-mountain": {"rows":[["Mon–Fri","9:00 AM – 3:30 PM"],["Sat, Sun","8:30 AM – 3:30 PM"]]},
+  "crotched-mountain": {"rows":[["Sun–Mon","9:00 AM – 4:00 PM"],["Tue–Sat","9:00 AM – 9:00 PM"]],"night":"Tue–Sat until 9:00 PM"},
+  "hunter-mountain": {"rows":[["Mon–Fri","9:00 AM – 4:00 PM"],["Sat, Sun, holidays","8:30 AM – 4:00 PM"]]},
+  "liberty-mountain": {"rows":[["Mon–Wed","8:30 AM – 7:30 PM"],["Thu","8:30 AM – 9:00 PM"],["Fri","8:30 AM – 10:00 PM"],["Sat","7:30 AM – 10:00 PM"],["Sun","7:30 AM – 8:00 PM"]],"night":"Every night"},
+  "roundtop-mountain": {"rows":[["Mon–Tue","9:00 AM – 6:00 PM"],["Wed–Fri","9:00 AM – 9:00 PM"],["Sat, Sun","8:00 AM – 9:00 PM"]],"night":"Wed–Sun until 9:00 PM"},
+  "whitetail-resort": {"rows":[["Mon–Wed","9:00 AM – 5:00 PM"],["Thu–Sun","9:00 AM – 9:00 PM"]],"night":"Thu–Sun and holidays, from 3:00 PM"},
+  "jack-frost": {"rows":[["Mon–Fri","9:00 AM – 4:00 PM"],["Sat, Sun","8:30 AM – 4:00 PM"]],"night":"None"},
+  "big-boulder": {"rows":[["Daily","8:30 AM – 8:00 PM"]],"night":"Until 8:00 PM"},
+  "seven-springs": {"rows":[["Mon–Sat","9:00 AM – 9:00 PM"],["Sun","8:00 AM – 9:00 PM"]],"night":"Every night"},
+  "laurel-mountain": {"rows":[["Mon","Closed"],["Tue–Thu","12:00 – 8:00 PM"],["Fri","10:00 AM – 9:00 PM"],["Sat","9:00 AM – 9:00 PM"],["Sun","9:00 AM – 7:00 PM"]]},
+  "hidden-valley-pa": {"rows":[["Daily","9:00 AM – 9:00 PM"]]},
+  "afton-alps": {"rows":[["Mon–Fri","10:00 AM – 9:00 PM"],["Sat","9:30 AM – 9:00 PM"],["Sun","9:30 AM – 8:00 PM"]],"night":"From 3:00 PM"},
+  "mt-brighton": {"rows":[["Mon, Wed, Thu","5:00 – 9:00 PM"],["Tue","Closed"],["Fri","5:00 – 10:00 PM"],["Sat","11:00 AM – 10:00 PM"],["Sun","11:00 AM – 7:00 PM"]]},
+  "wilmot-mountain": {"rows":[["Mon–Fri","10:00 AM – 9:00 PM"],["Sat, Sun","9:00 AM – 9:00 PM"]]},
+  "alpine-valley-oh": {"rows":[["Mon–Fri","3:30 – 9:00 PM"],["Sat","9:00 AM – 9:00 PM"],["Sun","9:00 AM – 7:00 PM"]]},
+  "boston-mills": {"rows":[["Daily","10:00 AM – 8:00 PM"]],"note":"Temporarily closed when last checked."},
+  "brandywine": {"rows":[["Daily","3:30 – 9:30 PM"]],"note":"Temporarily closed when last checked."},
+  "mad-river-mountain": {"rows":[["Mon–Fri","10:00 AM – 9:30 PM"],["Sat, Sun","9:00 AM – 9:30 PM"]]},
+  "hidden-valley-mo": {"rows":[["Mon–Thu","1:00 – 9:00 PM"],["Fri","1:00 – 10:00 PM"],["Sat","9:00 AM – 10:00 PM"],["Sun","9:00 AM – 8:00 PM"]],"note":"Closed Dec 28 – Jan 1."},
+  "snow-creek": {"rows":[["Mon–Thu","4:00 – 9:00 PM"],["Fri–Sun","9:00 AM – 9:00 PM"]]},
+  "paoli-peaks": {"rows":[["Mon–Thu","3:00 – 9:00 PM"],["Fri","3:00 – 10:00 PM"],["Sat","10:00 AM – 10:00 PM"],["Sun","10:00 AM – 8:00 PM"]],"note":"Eastern time."},
+  "andermatt-sedrun-disentis": {"rows":[["Daily","8:30 AM – 4:30 PM"]]},
+  "crans-montana": {"rows":[["Daily","8:45 AM – 4:15 PM"]]},
+  "verbier-4-vallees": {"rows":[["Until Feb 12","8:45 AM – 4:15 PM"],["From Feb 13","8:45 AM – 4:30 PM"]],"note":"Mont Fort closes at 3:30 PM, or 3:45 PM from Feb 13."},
+  "hakuba-valley": {"rows":[["Daily","8:00 AM – 4:00 PM"]],"night":"Goryu only, 6:00 – 9:30 PM"},
+  "rusutsu-resort": {"rows":[["Daily","9:00 AM – 8:00 PM"]],"night":"4:00 – 8:00 PM until Mar 30"}
+};
+
+if (typeof module !== "undefined" && module.exports) { module.exports = HOURS; }

@@ -3,11 +3,6 @@
   "use strict";
 
   var REGION_ORDER = ["Rockies", "West", "Canada", "Northeast", "Mid-Atlantic", "Midwest", "International"];
-  var REGION_EMOJI = {
-    "Rockies": "🏔️", "West": "🌲", "Canada": "🍁", "Northeast": "🍂",
-    "Mid-Atlantic": "🏙️", "Midwest": "🌽", "International": "🌍"
-  };
-
   // Official resort websites (kept here so the data-file refresh can't clobber them).
   var WEBSITE = {
     "vail": "https://www.vail.com",
@@ -136,11 +131,34 @@
       '</div>';
   }
 
+  /* ---------- photos (files in photos/, listed in data/photos.js) ---------- */
+  function photoImg(r, lazy) {
+    if (!PHOTOS[r.id]) return '<div class="photo photo-none">No photo yet</div>';
+    return '<img class="photo" src="photos/' + esc(r.id) + '.jpg" alt="' + esc(r.name) + '"' + (lazy ? ' loading="lazy"' : '') + '>';
+  }
+  function photoHero(r) {
+    return PHOTOS[r.id] ? '<div class="m-photo">' + photoImg(r) + '</div>' : "";
+  }
+
+  /* ---------- opening hours ---------- */
+  function cardHours(r) {
+    return '<div class="card-hours"><div class="ch-title">Opening hours</div>' + HOURS[r.id].rows.map(function (row) {
+      return '<div class="ch-row"><span>' + esc(row[0]) + '</span><span>' + esc(row[1]) + '</span></div>';
+    }).join("") + '</div>';
+  }
+  function hoursBlock(r) {
+    var h = HOURS[r.id];
+    var rows = h.night ? h.rows.concat([["Night skiing", h.night]]) : h.rows;
+    return '<table class="hours-table"><tbody>' + rows.map(function (row) {
+        return '<tr><th scope="row">' + esc(row[0]) + '</th><td>' + esc(row[1]) + '</td></tr>';
+      }).join("") + '</tbody></table>' + (h.note ? '<p class="note">' + esc(h.note) + '</p>' : '');
+  }
+
   /* ---------- card ---------- */
   function cardHTML(r) {
     var t = originData(r);
     var mode = t.recommendedMode;
-    var modeLabel = mode === "fly" ? "✈ Fly" : "🚗 Drive";
+    var modeLabel = mode === "fly" ? "Fly" : "Drive";
     var travelLine;
     if (mode === "fly" && t.flightTimeHours) {
       travelLine = "~" + t.flightTimeHours + " hr flight · " + esc(r.nearestAirport.code);
@@ -150,9 +168,10 @@
       travelLine = esc((String(t.flightRoundTripPerPerson || "")).split("(")[0]);
     }
     return '<article class="card" data-id="' + esc(r.id) + '" tabindex="0" role="button" aria-label="View ' + esc(r.name) + '">' +
+      photoImg(r, true) + '<div class="card-body">' +
       '<div class="card-head">' +
         '<div><h2 class="card-title">' + esc(r.name) + '</h2>' +
-        '<div class="card-loc">' + REGION_EMOJI[r.region] + " " + esc(r.location) + '</div></div>' +
+        '<div class="card-loc">' + esc(r.location) + '</div></div>' +
         '<div class="rating-badge">★ ' + r.reviews.googleRating.toFixed(1) + '</div>' +
       '</div>' +
       '<span class="tier-tag">' + esc(r.passTier) + '</span>' +
@@ -163,11 +182,12 @@
         '<span><b>' + r.pistes.totalTrails + '</b> runs</span>' +
         '<span><b>' + r.pistes.summitElevationFt.toLocaleString() + '</b> ft peak</span>' +
       '</div>' +
+      cardHours(r) +
       '<div class="card-travel">' +
-        '<span class="mode-pill ' + (mode === "fly" ? "mode-fly" : "mode-drive") + '">' + modeLabel + '</span>' +
+        '<span class="mode-pill">' + modeLabel + '</span>' +
         '<span>' + travelLine + '</span>' +
       '</div>' +
-    '</article>';
+    '</div></article>';
   }
 
   function render() {
@@ -184,27 +204,26 @@
   function travelBlock(r) {
     var t = originData(r);
     var suv = t.suvRoundTrip5pax;
-    var html = '<div class="origin-banner">📍 Travel from <b>' + originName() + '</b> · use the header toggle to switch</div>';
+    var html = '<div class="origin-banner">Travel from <b>' + originName() + '</b>. Switch origin at the top of the page.</div>';
 
     // cost callout
-    html += '<div class="cost-callout" style="margin-top:12px">';
+    html += '<div class="cost-callout">';
     if (suv) {
-      html += '<div class="cost-item"><div class="cl">🚗 SUV round trip (5 pax)</div>' +
+      html += '<div class="cost-item"><div class="cl">SUV round trip (5 pax)</div>' +
         '<div class="cv">' + money(suv.totalCost) + '</div>' +
         '<div class="cs">' + money(suv.costPerPerson) + '/person · ' + (t.driveMiles ? t.driveMiles.toLocaleString() + " mi each way · " : "") +
         (t.driveTimeHours ? "~" + t.driveTimeHours + " hr" : "") + '</div>' +
         '<div class="cs">fuel ' + money(suv.fuelCost) + (suv.tollsCost ? " + tolls " + money(suv.tollsCost) : " · no tolls") + '</div></div>';
-      html += '<div class="cost-vs">vs</div>';
     }
-    html += '<div class="cost-item"><div class="cl">✈ Flights (per person)</div>' +
-      '<div class="cv" style="font-size:16px">' + esc((String(t.flightRoundTripPerPerson || "")).split("(")[0]) + '</div>' +
+    html += '<div class="cost-item"><div class="cl">Flights (per person)</div>' +
+      '<div class="cv">' + esc((String(t.flightRoundTripPerPerson || "")).split("(")[0]) + '</div>' +
       '<div class="cs">' + esc(paren(t.flightRoundTripPerPerson)) + (t.flightTimeHours ? " · ~" + t.flightTimeHours + " hr travel" : "") + '</div>' +
-      '<div class="cs">nearest airport: <b>' + esc(r.nearestAirport.code) + '</b> — ' + esc(r.nearestAirport.name) + ' (' + esc(r.nearestAirport.driveTimeFromAirport) + ')</div></div>';
+      '<div class="cs">nearest airport: <b>' + esc(r.nearestAirport.code) + '</b>, ' + esc(r.nearestAirport.name) + ' (' + esc(r.nearestAirport.driveTimeFromAirport) + ')</div></div>';
     html += '</div>';
 
     var recPill = t.recommendedMode === "fly"
-      ? '<span class="mode-pill mode-fly">✈ Recommended: Fly</span>'
-      : '<span class="mode-pill mode-drive">🚗 Recommended: Drive</span>';
+      ? '<span class="mode-pill">Recommended: fly.</span>'
+      : '<span class="mode-pill">Recommended: drive.</span>';
     html += '<p class="note" style="margin-top:12px">' + recPill + ' &nbsp; ' + esc(t.notes) + '</p>';
     return html;
   }
@@ -239,25 +258,18 @@
 
   function pisteBlock(r) {
     var p = r.pistes, d = p.runsByDifficulty;
+    var base = p.baseElevationFt, summit = p.summitElevationFt;
     var rows = [
       ["Green (beginner)", "var(--green)", d.green],
       ["Blue (intermediate)", "var(--blue)", d.blue],
       ["Black / Red (advanced)", "var(--black-run)", d.black],
-      ["Double-black (expert)", "#e5e7eb", d.doubleBlack]
+      ["Double-black (expert)", "var(--double-black)", d.doubleBlack]
     ];
     var tableRows = rows.map(function (row) {
       return '<tr><td><span class="dot" style="background:' + row[1] + '"></span>' + row[0] + '</td>' +
         '<td class="num">' + row[2].count + '</td>' +
         '<td class="num">' + row[2].totalLengthMiles + ' mi</td></tr>';
     }).join("");
-
-    // altitude visualization
-    var base = p.baseElevationFt, summit = p.summitElevationFt;
-    var altViz = '<div class="alt-viz">' +
-      barCol("Base", base, base, summit) +
-      barCol("Vertical " + p.verticalDropFt.toLocaleString() + " ft", (base + summit) / 2, base, summit, true) +
-      barCol("Summit", summit, base, summit) +
-      '</div>';
 
     return '<div class="kv-grid" style="margin-bottom:14px">' +
         kv("Base elevation", base.toLocaleString() + " ft") +
@@ -273,27 +285,17 @@
       '<p class="note">' + esc(p.qualityNotes) + '</p>';
   }
 
-  function barCol(label, val, min, max, highlight) {
-    var range = (max - min) || 1;
-    var h = Math.max(8, Math.round((val - min) / range * 72)) + 8;
-    return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;height:100%">' +
-      '<div style="font-size:10.5px;color:var(--muted);margin-bottom:4px;text-align:center">' + esc(label) + '</div>' +
-      '<div style="width:70%;height:' + h + 'px;border-radius:5px 5px 0 0;background:' +
-      (highlight ? 'linear-gradient(180deg,var(--accent),#2563eb)' : 'var(--card)') +
-      ';border:1px solid var(--line)"></div></div>';
-  }
-
   function lodgingBlock(r) {
     var l = r.lodging;
     return '<p class="note" style="margin:0 0 12px"><b>Nearest base:</b> ' + esc(l.nearestTown) + '</p>' +
       '<div class="lodge-compare">' +
-        '<div class="lodge-card hotel"><div class="lt">🏨 Hotel</div><div class="lp">' + esc((String(l.hotelAvgPerNight)).split("(")[0]) + '</div><div class="ls">' + esc(paren(l.hotelAvgPerNight) || "per night, in-season") + '</div></div>' +
-        '<div class="lodge-card airbnb"><div class="lt">🏡 Airbnb</div><div class="lp">' + esc((String(l.airbnbAvgPerNight)).split("(")[0]) + '</div><div class="ls">' + esc(paren(l.airbnbAvgPerNight) || "per night, in-season") + '</div></div>' +
+        '<div class="lodge-card hotel"><div class="lt">Hotel</div><div class="lp">' + esc((String(l.hotelAvgPerNight)).split("(")[0]) + '</div><div class="ls">' + esc(paren(l.hotelAvgPerNight) || "per night, in-season") + '</div></div>' +
+        '<div class="lodge-card airbnb"><div class="lt">Airbnb</div><div class="lp">' + esc((String(l.airbnbAvgPerNight)).split("(")[0]) + '</div><div class="ls">' + esc(paren(l.airbnbAvgPerNight) || "per night, in-season") + '</div></div>' +
       '</div>' +
       '<p class="note"><b>For a group of 5:</b> ' + esc(l.comparisonNote) + '</p>' +
       '<div class="lodge-actions">' +
-        '<a class="maps-link booking-link" href="' + esc(bookingUrl(r)) + '" target="_blank" rel="noopener">🏨 Search hotels on Booking.com →</a>' +
-        '<a class="maps-link airbnb-link" href="' + esc(airbnbUrl(r)) + '" target="_blank" rel="noopener">🏡 Search Airbnb near ' + esc(String(l.nearestTown).split("(")[0].split("/")[0].trim()) + ' →</a>' +
+        '<a class="maps-link booking-link" href="' + esc(bookingUrl(r)) + '" target="_blank" rel="noopener">Search hotels on Booking.com</a>' +
+        '<a class="maps-link airbnb-link" href="' + esc(airbnbUrl(r)) + '" target="_blank" rel="noopener">Search Airbnb near ' + esc(String(l.nearestTown).split("(")[0].split("/")[0].trim()) + '</a>' +
       '</div>';
   }
 
@@ -303,39 +305,38 @@
 
   function openModal(r) {
     var rv = r.reviews;
-    var html =
+    var html = photoHero(r) +
       '<div class="m-hero">' +
         '<h2>' + esc(r.name) + '</h2>' +
-        '<div class="m-loc">' + REGION_EMOJI[r.region] + " " + esc(r.location) + '</div>' +
+        '<div class="m-loc">' + esc(r.location) + '</div>' +
         '<div class="m-hero-badges">' +
           '<span class="tier-tag">' + esc(r.passTier) + '</span>' +
           '<span class="rating-badge">★ ' + rv.googleRating.toFixed(1) + ' · ' + rv.numRatings.toLocaleString() + ' reviews</span>' +
-          '<a class="site-btn" href="' + esc(siteUrl(r)) + '" target="_blank" rel="noopener">🌐 Official website ↗</a>' +
+          '<a class="site-btn" href="' + esc(siteUrl(r)) + '" target="_blank" rel="noopener">Official website</a>' +
         '</div>' +
       '</div>' +
       '<div class="m-body">' +
 
-        '<div class="m-section"><h3><span class="h-emoji">🧭</span>Getting there &amp; trip costs</h3>' + travelBlock(r) + '</div>' +
+        '<div class="m-section"><h3>Getting there and trip costs</h3>' + travelBlock(r) + '</div>' +
 
-        '<div class="m-section"><h3><span class="h-emoji">📅</span>Season dates</h3>' +
+        '<div class="m-section"><h3>Opening hours</h3>' + hoursBlock(r) + '</div>' +
+
+        '<div class="m-section"><h3>Season dates</h3>' +
           '<div class="kv-grid">' +
             kv("Typical opening", r.seasonDates.typicalOpening) +
             kv("Typical closing", r.seasonDates.typicalClosing) +
           '</div><p class="note">' + esc(r.seasonDates.note) + '</p></div>' +
 
-        '<div class="m-section"><h3><span class="h-emoji">🎿</span>Pistes, colors &amp; altitude</h3>' +
-          '<div class="piste-legend">' +
-            legend("var(--green)", "Green") + legend("var(--blue)", "Blue") +
-            legend("var(--black-run)", "Black / Red") + legend("#e5e7eb", "Double-black") +
-          '</div>' + pisteBlock(r) + '</div>' +
+        '<div class="m-section"><h3>Pistes and altitude</h3>' +
+          pisteBlock(r) + '</div>' +
 
-        '<div class="m-section"><h3><span class="h-emoji">⭐</span>The verdict <span class="h-sub">— synthesized from recent Google reviews</span></h3>' +
-          '<div class="stars">' + stars(rv.googleRating) + ' &nbsp;<span style="color:var(--text);font-weight:700">' + rv.googleRating.toFixed(1) + '</span> <span style="color:var(--muted);font-weight:400">· based on ~' + rv.numRatings.toLocaleString() + ' ratings</span></div>' +
+        '<div class="m-section"><h3>What recent Google reviews say</h3>' +
+          '<div class="stars">' + stars(rv.googleRating) + ' &nbsp;<span>' + rv.googleRating.toFixed(1) + '</span> <span class="sub">· based on ~' + rv.numRatings.toLocaleString() + ' ratings</span></div>' +
           '<div class="review-quote">' + esc(rv.recentReviewHighlights) + '</div>' +
-          '<a class="maps-link" href="' + esc(mapsUrl(r)) + '" target="_blank" rel="noopener">📍 View ' + esc(r.name) + ' on Google Maps →</a>' +
+          '<a class="maps-link" href="' + esc(mapsUrl(r)) + '" target="_blank" rel="noopener">View ' + esc(r.name) + ' on Google Maps</a>' +
         '</div>' +
 
-        '<div class="m-section"><h3><span class="h-emoji">🛏️</span>Accommodation — Hotel vs Airbnb</h3>' + lodgingBlock(r) + '</div>' +
+        '<div class="m-section"><h3>Hotel and Airbnb prices</h3>' + lodgingBlock(r) + '</div>' +
 
       '</div>';
 
@@ -344,10 +345,6 @@
     document.body.style.overflow = "hidden";
     el.modalClose.focus();
   }
-  function legend(color, label) {
-    return '<span class="legend-item"><span class="swatch" style="background:' + color + '"></span>' + label + '</span>';
-  }
-
   function closeModal() {
     el.backdrop.hidden = true;
     document.body.style.overflow = "";
@@ -359,7 +356,7 @@
     RESORTS.forEach(function (r) { counts[r.region] = (counts[r.region] || 0) + 1; });
     var chips = ['<button class="chip active" data-region="all">All (' + RESORTS.length + ')</button>'];
     REGION_ORDER.forEach(function (reg) {
-      if (counts[reg]) chips.push('<button class="chip" data-region="' + reg + '">' + REGION_EMOJI[reg] + " " + reg + " (" + counts[reg] + ")</button>");
+      if (counts[reg]) chips.push('<button class="chip" data-region="' + reg + '">' + reg + " (" + counts[reg] + ")</button>");
     });
     el.filters.innerHTML = chips.join("");
   }

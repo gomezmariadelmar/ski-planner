@@ -253,11 +253,7 @@ const PHOTOS = {
     "title": "Added by hand"
   },
   "hidden-valley-pa": {
-    "by": "osiristhe",
-    "license": "CC BY-ND 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
-    "page": "https://www.flickr.com/photos/99658898@N00/6281455403",
-    "title": "Sleeping Ski Lifts"
+    "title": "Added by hand"
   },
   "jack-frost": {
     "title": "Added by hand"

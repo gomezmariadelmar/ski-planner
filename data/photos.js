@@ -254,11 +254,7 @@ const PHOTOS = {
     "title": "Hidden Valley Ski MO 5.jpg"
   },
   "big-boulder": {
-    "by": "Divik",
-    "license": "CC BY-ND 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
-    "page": "https://www.flickr.com/photos/26557761@N00/82499345",
-    "title": "Big Boulder Ski Resort, Poconos PA."
+    "title": "Added by hand"
   },
   "hidden-valley-pa": {
     "by": "osiristhe",

@@ -260,10 +260,6 @@ const PHOTOS = {
     "title": "Sleeping Ski Lifts"
   },
   "jack-frost": {
-    "by": "Rhys A.",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://www.flickr.com/photos/51867225@N08/5334529366",
-    "title": "Skiing @ Jack Frost Mountain in the Poconos:"
+    "title": "Added by hand"
   }
 };

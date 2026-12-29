@@ -146,11 +146,11 @@ const PHOTOS = {
     "title": "Mt. Brighton Ski Hill.jpg"
   },
   "mount-sunapee": {
-    "by": "User:Josephbrophy",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "page": "https://commons.wikimedia.org/wiki/File:MountSunapeefromLake.jpg",
-    "title": "MountSunapeefromLake.jpg"
+    "by": "kmohman",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/34587083@N08/3293523348",
+    "title": "ski trail at Mt. Sunapee"
   },
   "northstar": {
     "by": "Fastily",
@@ -174,11 +174,11 @@ const PHOTOS = {
     "title": "Rusutsu WestMt(200703).jpg"
   },
   "seven-springs": {
-    "by": "Ron Shawley",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:7_Springs_Resort_-_panoramio_(2).jpg",
-    "title": "7 Springs Resort - panoramio (2).jpg"
+    "by": "j33pman",
+    "license": "CC BY-NC-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "page": "https://www.flickr.com/photos/40372197@N02/5467212356",
+    "title": "Seven Springs Ski Resort, PA"
   },
   "stowe": {
     "by": "Vermont",
